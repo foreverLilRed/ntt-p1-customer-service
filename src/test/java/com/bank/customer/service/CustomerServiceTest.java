@@ -23,12 +23,14 @@ class CustomerServiceTest {
 
     @Mock
     private CustomerRepository customerRepository;
+    @Mock
+    private CustomerCacheService customerCacheService;
 
     private CustomerService customerService;
 
     @BeforeEach
     void setUp() {
-        customerService = new CustomerService(customerRepository, new CustomerProfileValidator());
+        customerService = new CustomerService(customerRepository, new CustomerProfileValidator(), customerCacheService);
     }
 
     @Test

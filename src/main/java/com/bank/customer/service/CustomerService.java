@@ -25,6 +25,7 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
     private final CustomerProfileValidator customerProfileValidator;
+    private final CustomerCacheService customerCacheService;
 
     /**
      * Creates a new customer after validating document uniqueness.
@@ -70,10 +71,12 @@ public class CustomerService {
     public Single<CustomerResponse> findById(String id) {
         log.debug("Finding customer id={}", id);
         return RxJava3Adapter.monoToSingle(
-                customerRepository.findById(id)
-                        .switchIfEmpty(reactor.core.publisher.Mono.error(
-                                new BusinessException("Customer not found", HttpStatus.NOT_FOUND)))
-                        .map(CustomerMapper::toResponse)
+                customerCacheService.get(id)
+                        .switchIfEmpty(customerRepository.findById(id)
+                                .switchIfEmpty(reactor.core.publisher.Mono.error(
+                                        new BusinessException("Customer not found", HttpStatus.NOT_FOUND)))
+                                .map(CustomerMapper::toResponse)
+                                .flatMap(response -> customerCacheService.put(response).thenReturn(response)))
         );
     }
 
@@ -103,6 +106,7 @@ public class CustomerService {
                         .map(existing -> CustomerMapper.applyUpdate(existing, request))
                         .flatMap(customerRepository::save)
                         .map(CustomerMapper::toResponse)
+                        .flatMap(response -> customerCacheService.evict(id).thenReturn(response))
         );
     }
 
@@ -119,6 +123,7 @@ public class CustomerService {
                         .switchIfEmpty(reactor.core.publisher.Mono.error(
                                 new BusinessException("Customer not found", HttpStatus.NOT_FOUND)))
                         .flatMap(customer -> customerRepository.deleteById(id).thenReturn(true))
+                        .flatMap(ignored -> customerCacheService.evict(id).thenReturn(true))
                         .then()
         );
     }
