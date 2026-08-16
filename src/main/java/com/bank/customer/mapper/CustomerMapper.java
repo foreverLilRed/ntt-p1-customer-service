@@ -3,6 +3,7 @@ package com.bank.customer.mapper;
 import com.bank.customer.dto.CustomerRequest;
 import com.bank.customer.dto.CustomerResponse;
 import com.bank.customer.model.Customer;
+import com.bank.customer.model.CustomerProfile;
 
 import java.time.Instant;
 
@@ -29,6 +30,9 @@ public final class CustomerMapper {
                 .email(request.getEmail())
                 .phone(request.getPhone())
                 .customerType(request.getCustomerType())
+                .customerProfile(request.getCustomerProfile() == null
+                        ? CustomerProfile.STANDARD
+                        : request.getCustomerProfile())
                 .createdAt(now)
                 .updatedAt(now)
                 .build();
@@ -48,6 +52,9 @@ public final class CustomerMapper {
         customer.setEmail(request.getEmail());
         customer.setPhone(request.getPhone());
         customer.setCustomerType(request.getCustomerType());
+        customer.setCustomerProfile(request.getCustomerProfile() == null
+                ? CustomerProfile.STANDARD
+                : request.getCustomerProfile());
         customer.setUpdatedAt(Instant.now());
         return customer;
     }
@@ -67,6 +74,9 @@ public final class CustomerMapper {
                 .email(customer.getEmail())
                 .phone(customer.getPhone())
                 .customerType(customer.getCustomerType())
+                .customerProfile(customer.getCustomerProfile() == null
+                        ? CustomerProfile.STANDARD
+                        : customer.getCustomerProfile())
                 .createdAt(customer.getCreatedAt())
                 .updatedAt(customer.getUpdatedAt())
                 .build();

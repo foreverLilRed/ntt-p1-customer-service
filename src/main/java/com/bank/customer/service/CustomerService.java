@@ -24,6 +24,7 @@ import reactor.adapter.rxjava.RxJava3Adapter;
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
+    private final CustomerProfileValidator customerProfileValidator;
 
     /**
      * Creates a new customer after validating document uniqueness.
@@ -33,6 +34,7 @@ public class CustomerService {
      */
     public Single<CustomerResponse> create(CustomerRequest request) {
         log.info("Creating customer with documentNumber={}", request.getDocumentNumber());
+        customerProfileValidator.validate(request.getCustomerType(), request.getCustomerProfile());
         return RxJava3Adapter.monoToSingle(
                 customerRepository.existsByDocumentNumber(request.getDocumentNumber())
                         .flatMap(exists -> {
@@ -84,6 +86,7 @@ public class CustomerService {
      */
     public Single<CustomerResponse> update(String id, CustomerRequest request) {
         log.info("Updating customer id={}", id);
+        customerProfileValidator.validate(request.getCustomerType(), request.getCustomerProfile());
         return RxJava3Adapter.monoToSingle(
                 customerRepository.findById(id)
                         .switchIfEmpty(reactor.core.publisher.Mono.error(

@@ -1,5 +1,6 @@
 package com.bank.customer.dto;
 
+import com.bank.customer.model.CustomerProfile;
 import com.bank.customer.model.CustomerType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -36,4 +37,7 @@ public class CustomerRequest {
 
     @NotNull
     private CustomerType customerType;
+
+    /** Defaults to STANDARD when omitted. */
+    private CustomerProfile customerProfile;
 }

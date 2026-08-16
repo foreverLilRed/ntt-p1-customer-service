@@ -36,6 +36,8 @@ public class Customer {
 
     private CustomerType customerType;
 
+    private CustomerProfile customerProfile;
+
     private Instant createdAt;
 
     private Instant updatedAt;

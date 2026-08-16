@@ -92,6 +92,9 @@ components:
     CustomerType:
       type: string
       enum: [PERSONAL, BUSINESS]
+    CustomerProfile:
+      type: string
+      enum: [STANDARD, VIP, PYME]
     CustomerRequest:
       type: object
       required: [documentType, documentNumber, fullName, email, phone, customerType]
@@ -109,6 +112,8 @@ components:
           type: string
         customerType:
           $ref: '#/components/schemas/CustomerType'
+        customerProfile:
+          $ref: '#/components/schemas/CustomerProfile'
     CustomerResponse:
       allOf:
         - $ref: '#/components/schemas/CustomerRequest'

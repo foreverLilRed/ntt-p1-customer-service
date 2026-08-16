@@ -1,5 +1,6 @@
 package com.bank.customer.dto;
 
+import com.bank.customer.model.CustomerProfile;
 import com.bank.customer.model.CustomerType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,6 +25,7 @@ public class CustomerResponse {
     private String email;
     private String phone;
     private CustomerType customerType;
+    private CustomerProfile customerProfile;
     private Instant createdAt;
     private Instant updatedAt;
 }
