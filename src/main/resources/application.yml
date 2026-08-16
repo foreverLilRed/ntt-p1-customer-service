@@ -3,21 +3,19 @@ spring:
     name: customer-service
   config:
     import: optional:configserver:http://localhost:8888
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/banking_customers
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: 6379
 
 # Fallback only when Config Server is unavailable (local bootstrap)
 server:
   port: 8081
-
-spring.data.mongodb.uri: mongodb://localhost:27017/banking_customers
 
 eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
     enabled: ${EUREKA_ENABLED:true}
-
-spring:
-  data:
-    redis:
-      host: ${SPRING_DATA_REDIS_HOST:localhost}
-      port: 6379
